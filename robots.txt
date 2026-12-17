@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /mielec/admin.html
+Sitemap: https://m0533138619-oss.github.io/mielec/sitemap.xml

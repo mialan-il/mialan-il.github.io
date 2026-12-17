@@ -1,0 +1,61 @@
+{
+  "notice": {"he": "", "en": ""},
+  "updates": [
+    {"url": "https://www.jdn.co.il/flashes/2787270/", "he": {"date": "ימי החנוכה תשפ״ז", "title": "לחיים טיש וחלוקת חנוכה געלט", "text": "כ״ק מרן האדמו״ר שליט״א ערך לחיים טיש וחילק חנוכה געלט לחסידים"}, "en": {"date": "Chanukah 5787", "title": "L'chaim tish and Chanukah gelt", "text": "The Rebbe shlit\"a held a l'chaim tish and gave out Chanukah gelt to the chassidim"}},
+    {"url": "https://www.jdn.co.il/flashes/2759934/", "he": {"date": "ט״ז במרחשוון תשפ״ז", "title": "הילולת ה׳נועם ישראל׳ זי״ע", "text": "יומא דהילולא של בעל ״נועם ישראל״ זי״ע בצל בנו כ״ק מרן האדמו״ר שליט״א"}, "en": {"date": "16 Marcheshvan 5787", "title": "Yahrzeit of the \"Noam Yisroel\" zy\"a", "text": "The yahrzeit of the author of \"Noam Yisroel\" zy\"a, led by his son the Rebbe shlit\"a"}},
+    {"url": "https://www.jdn.co.il/gallery/2536686/", "he": {"date": "חנוכה תשפ״ו", "title": "הדלקת נר א׳ דחנוכה", "text": "מעמד הדלקת הנר הראשון בחצר הקודש מיאלען"}, "en": {"date": "Chanukah 5786", "title": "Lighting the first Chanukah candle", "text": "The lighting of the first candle at the Mielec court"}}
+  ],
+  "galleries": [
+    {"he": "ימי החנוכה", "en": "Chanukah", "items": [
+      {"url": "flashes/2787270", "he": "טיש וחלוקת חנוכה געלט", "en": "Tish and Chanukah gelt"},
+      {"url": "gallery/2536686", "he": "הדלקת נר א׳", "en": "First candle", "year_he": "תשפ״ו", "year_en": "5786"},
+      {"url": "flashes/2334907", "he": "זאת חנוכה", "en": "Zos Chanukah"},
+      {"url": "flashes/2326825", "he": "הדלקת נר א׳", "en": "First candle"},
+      {"url": "flashes/2100392", "he": "זאת חנוכה", "en": "Zos Chanukah"}]},
+    {"he": "ימי הפורים", "en": "Purim", "items": [
+      {"url": "flashes/2602394", "he": "חג הפורים", "en": "Purim", "year_he": "תשפ״ו", "year_en": "5786"},
+      {"url": "flashes/2374479", "he": "פורים בצל האדמו״ר", "en": "Purim with the Rebbe"},
+      {"url": "gallery/2172330", "he": "פורים בחצר הקודש", "en": "Purim at the court"}]},
+    {"he": "ימי הפסח", "en": "Pesach", "items": [
+      {"url": "flashes/2623948", "he": "אפיית מצות", "en": "Matzah baking"},
+      {"url": "gallery/2616004", "he": "אפיית מצות במאפיית ׳טיב המצות׳", "en": "Matzah baking at 'Tiv HaMatzos'"},
+      {"url": "gallery/2390626", "he": "ברכת האילנות", "en": "Birchas Ha'ilanos"},
+      {"url": "flashes/2389213", "he": "אפיית מצות מצוה", "en": "Matzos mitzvah baking", "year_he": "תשפ״ה", "year_en": "5785"},
+      {"url": "flashes/2192307", "he": "חג המצות", "en": "Chag HaMatzos"},
+      {"url": "flashes/2185476", "he": "אפיית מצות", "en": "Matzah baking"},
+      {"url": "flashes/1944999", "he": "ימי הפסח", "en": "Days of Pesach"}]},
+    {"he": "פסח שני", "en": "Pesach Sheni", "items": [
+      {"url": "flashes/2405371", "he": "פסח שני", "en": "Pesach Sheni"},
+      {"url": "gallery/2207833", "he": "האדמו״ר ערך את שולחנו", "en": "The Rebbe's tish"}]},
+    {"he": "ל״ג בעומר", "en": "Lag BaOmer", "items": [
+      {"url": "gallery/2409710", "he": "ל״ג בעומר", "en": "Lag BaOmer"},
+      {"url": "gallery/2210244", "he": "מעמד ההדלקה", "en": "The bonfire lighting"}]},
+    {"he": "תשעה באב", "en": "Tisha B'Av", "items": [
+      {"url": "gallery/2456506", "he": "תשעה באב", "en": "Tisha B'Av"}]},
+    {"he": "ימים נוראים", "en": "Yomim Noraim", "items": [
+      {"url": "flashes/2481673", "he": "יום א׳ דסליחות", "en": "First day of Selichos"},
+      {"url": "gallery/2491279", "he": "ערב ומוצאי יום הכיפורים", "en": "Erev and Motzei Yom Kippur", "year_he": "תשפ״ו", "year_en": "5786"},
+      {"url": "flashes/2042666", "he": "ערב יום הכיפורים", "en": "Erev Yom Kippur"},
+      {"url": "flashes/2036779", "he": "סליחות ראשונות ונסיעה לקברי צדיקים", "en": "First Selichos and kivrei tzaddikim trip", "year_he": "תשפ״ד", "year_en": "5784"}]},
+    {"he": "חג הסוכות", "en": "Sukkos", "items": [
+      {"url": "gallery/2294776", "he": "סוכות בחצר הקודש", "en": "Sukkos at the court"}]},
+    {"he": "חמשה עשר בשבט", "en": "Tu BiShvat", "items": [
+      {"url": "gallery/2357487", "he": "שבע ברכות וטיש לט״ו בשבט", "en": "Sheva Brachos and Tu BiShvat tish"},
+      {"url": "flashes/1904019", "he": "ט״ו בשבט בחצר הקודש", "en": "Tu BiShvat at the court"}]},
+    {"he": "הילולות", "en": "Yahrzeits", "items": [
+      {"url": "flashes/2759934", "he": "הילולת ה׳נועם ישראל׳ זי״ע", "en": "Yahrzeit of the Noam Yisroel zy\"a"},
+      {"url": "flashes/2515355", "he": "הילולת ה׳נועם ישראל׳ זי״ע", "en": "Yahrzeit of the Noam Yisroel zy\"a"},
+      {"url": "flashes/2070950", "he": "הילולת ה׳נועם ישראל׳ זי״ע", "en": "Yahrzeit of the Noam Yisroel zy\"a"},
+      {"url": "flashes/1967711", "he": "הילולת הרה״ק מוהרא״ז מקרעטשניף זי״ע", "en": "Yahrzeit of Rabbi Eliezer Zev of Kretshnif zy\"a"}]},
+    {"he": "אירועים בחצר הקודש", "en": "Events at the court", "items": [
+      {"url": "gallery/2484716", "he": "חנוכת הבית ותחילת כתיבת ספר תורה", "en": "Chanukas habayis and new Sefer Torah"},
+      {"url": "flashes/2256127", "he": "חנוכת בית המדרש החדש בצפון בני ברק", "en": "Dedication of the new Beis Medrash in north Bnei Brak"},
+      {"url": "gallery/2244510", "he": "ביקור בשכונה החדשה בצפון בני ברק", "en": "Visit to the new neighborhood in north Bnei Brak"},
+      {"url": "flashes/2627531", "he": "לחיים לכבוד המועד", "en": "L'chaim for Yom Tov"},
+      {"url": "flashes/1829364", "he": "מסע לקברי צדיקים בגליל", "en": "Trip to kivrei tzaddikim in the Galil"}]}
+  ],
+  "books": [
+    {"he": "נועם ישראל", "en": "Noam Yisroel", "desc_he": "מתורתו של כ״ק האדמו״ר רבי ישראל ניסן רוזנבוים זי״ע, שעל שם ספרו נקרא בפי כל ״בעל נועם ישראל״.", "desc_en": "The Torah of the Rebbe Rabbi Yisroel Nisan Rosenbaum zy\"a, who is known by the name of his sefer as the \"Noam Yisroel\"."}
+  ],
+  "phones": []
+}

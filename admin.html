@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ניהול האתר</title>
+<meta name="claude:search" content="לוח ניהול נסתר לאתר חסידות: כניסה בסיסמה, סטטיסטיקת מבקרים לפי יום, מכשיר, מדינה ומקור, עריכת עדכונים, גלריות, ספרים וטלפונים, צ'אט שמשנה את התוכן אחרי אישור, ורשימת קוויטלים. עיצוב יין וזהב בעברית.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wine:#4a1222;--wine2:#6b1d33;--gold:#c9a24a;--bg:light-dark(#f6f2eb,#120a0d);--card:light-dark(#fff,#21121a);--ink:light-dark(#1d1416,#f3ece4);--mute:light-dark(#6b5a5e,#bcaeb0);--line:light-dark(#e6dccf,#3a2630);--ok:#1f7a4d;--bad:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:24px;color:light-dark(var(--wine),var(--gold))}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,textarea,select{font:inherit;font-size:16px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--wine);color:#fff;font-weight:700;cursor:pointer}
+.btn.g{background:var(--gold);color:#2a0a13}.btn.o{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.x{background:transparent;color:var(--bad);border:1px solid var(--line);min-height:36px;padding:0 10px}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+.muted{color:var(--mute);font-size:14px}
+.err{color:var(--bad);font-weight:700}.okt{color:var(--ok);font-weight:700}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wine);color:#f6eee2;border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+header b{font-family:"Frank Ruhl Libre",serif;font-size:22px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:#f6eee2;font-weight:500;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#2a0a13;font-weight:700}
+#out{background:transparent;color:#f6eee2;border:1px solid #8a4a5c;min-height:40px;border-radius:6px;padding:0 12px;cursor:pointer}
+</style>
+<header><div class="wrap">
+  <b>ניהול אתר מיאלען</b>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-t="dash" class="on">לוח בקרה</button><button data-t="edit">עריכת תוכן</button><button data-t="chat">צ'אט</button><button data-t="kv">קוויטלים</button><button data-t="help">הוראות</button>
+  </nav>
+  <button id="out" hidden>יציאה</button>
+</div></header>
+
+<main class="wrap" style="padding-block:20px" id="main">
+
+<style>
+#login{max-width:420px;margin:40px auto}
+#login form{display:grid;gap:12px}
+</style>
+<div class="card" id="login">
+  <h2>כניסת מנהל</h2>
+  <form id="lf"><label for="pw">סיסמה</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn" type="submit">כניסה</button><p class="err" id="lerr" role="alert"></p></form>
+  <p class="muted" id="noapi" hidden>הלוח עדיין לא מחובר לשרת. אחרי ההגדרה תכנס כאן עם הסיסמה שקבעת.</p>
+</div>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.range{display:flex;gap:6px}.range button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);cursor:pointer}
+.range button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tile b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:38px;line-height:1;color:light-dark(var(--wine),var(--gold))}
+.tile span{color:var(--mute);font-size:14px}
+.tile.live b{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--line);padding-top:16px}
+.bars div{flex:1;background:var(--wine2);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.bars div:hover{background:var(--gold)}
+.bars div i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mute)}
+.axis{display:flex;gap:3px;font-size:11px;color:var(--mute)}.axis span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:6px;margin-bottom:4px;overflow:hidden}
+.li .f{position:absolute;inset-block:0;inset-inline-start:0;background:light-dark(#f4e9d2,#3a2530);z-index:0}
+.li span,.li b{position:relative;z-index:1}.li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:14px}
+tr.v{cursor:pointer}tr.v:hover{background:light-dark(#faf4e8,#2a1820)}
+dialog{border:0;border-radius:12px;padding:22px;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="t-dash" hidden>
+  <div class="top"><h2 style="margin:0">לוח בקרה</h2><div class="range" id="range"><button data-d="1">היום</button><button data-d="7" class="on">7 ימים</button><button data-d="30">30 ימים</button></div><button class="btn o" id="rf">רענון</button><a class="muted" id="sheet" target="_blank" rel="noopener">פתיחת גיליון הנתונים</a></div>
+  <div id="dash"><p class="muted">טוען…</p></div>
+</section>
+<dialog id="dlg"><div id="dlgb"></div><button class="btn o" id="dlgx" style="margin-top:14px">סגירה</button></dialog>
+
+<style>
+.ed details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.ed summary{padding:16px 20px;cursor:pointer;font-weight:700;font-size:18px;list-style-position:inside}
+.ed .in{padding:0 20px 20px}
+.it{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;display:grid;gap:8px}
+.it .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.it label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.it .acts{display:flex;gap:6px;justify-content:flex-end}
+.sub{border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin-top:6px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+</style>
+<section id="t-edit" hidden class="ed">
+  <h2>עריכת תוכן</h2>
+  <p class="muted">כל טקסט נכתב בעברית ובאנגלית. אחרי "שמירה" האתר מתעדכן אצל כל מי שנכנס.</p>
+  <div id="edf"></div>
+  <div class="bar"><button class="btn g" id="sv">שמירה באתר</button><button class="btn o" id="ud">ביטול השמירה האחרונה</button><span id="sm" role="status"></span></div>
+</section>
+
+<style>
+.chat{display:grid;grid-template-rows:1fr auto;height:min(70vh,640px);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.msgs{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:12px;white-space:pre-wrap}
+.m.u{align-self:flex-start;background:var(--wine);color:#fff}
+.m.a{align-self:flex-end;background:light-dark(#f3ece1,#2a1820)}
+.m>div{white-space:normal}
+.m .ch{margin-top:8px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:normal}
+.m .ch div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.m .ch s{color:var(--bad)}.m .ch ins{color:var(--ok);text-decoration:none}
+.m .acts{display:flex;gap:8px;margin-top:8px}
+.cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cin textarea{min-height:48px;height:48px}
+</style>
+<section id="t-chat" hidden>
+  <h2>צ'אט לניהול האתר</h2>
+  <p class="muted">כתוב מה לשנות, למשל: "תוסיף עדכון על ההילולא ביום שלישי עם הקישור הזה", "תחליף את מספר הגבאי ל-...", "תוסיף גלריה של חנוכה תשפ״ז". לפני כל שינוי יוצג לך בדיוק מה ישתנה, ושום דבר לא נשמר בלי אישור שלך.</p>
+  <div class="chat"><div class="msgs" id="msgs"></div>
+    <form class="cin" id="cf"><textarea id="cm" placeholder="מה לשנות באתר?" required></textarea><button class="btn" type="submit" id="cs">שליחה</button></form></div>
+</section>
+
+<style>
+.kvl .k{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;background:var(--card);white-space:pre-wrap;font-family:"Frank Ruhl Libre",serif;font-size:17px}
+.kvl .k small{display:block;font-family:Heebo,sans-serif;color:var(--mute);font-size:13px;margin-bottom:6px}
+</style>
+<section id="t-kv" hidden class="kvl"><h2>קוויטלים שהתקבלו</h2><p class="muted">כל קוויטל נשלח גם למייל. כאן רואים את ה-50 האחרונים.</p><div id="kvs"></div></section>
+
+<section id="t-help" hidden><div class="card" style="max-width:760px"><h2>הוראות</h2>
+<h3>כניסה</h3><p>נכנסים לכתובת של האתר ומוסיפים בסוף admin.html. אין לדף הזה קישור מהאתר, כך שרק מי שיודע עליו מגיע אליו. בלי הסיסמה אי אפשר לראות או לשנות כלום.</p>
+<h3>לוח בקרה</h3><p>כמה נכנסו היום ובימים האחרונים, מי באתר עכשיו, מאיפה הגיעו (גוגל, וואטסאפ, כניסה ישירה), מאיזה מכשיר, מאיזו מדינה ועל אילו גלריות לחצו. כל מבקר מקבל מספר אנונימי, ולא רואים שמות. הנתונים מתעדכנים לבד כל דקה.</p>
+<h3>עריכת תוכן</h3><p>פותחים חלק (עדכונים, גלריות, ספרים, טלפונים או הודעה בראש האתר), משנים, ולוחצים "שמירה באתר". אם טעית, "ביטול השמירה האחרונה" מחזיר את הגרסה הקודמת.</p>
+<h3>צ'אט</h3><p>כותבים בשפה רגילה מה לשנות. הצ'אט מראה בירוק מה נוסף ובאדום מה נמחק, ושום דבר לא נשמר עד שלוחצים "אישור ושמירה באתר". הצ'אט משנה רק את התוכן: עדכונים, גלריות, ספרים, טלפונים והודעות. לשינוי עיצוב או מבנה צריך לשנות את הקוד.</p>
+<h3>קוויטלים</h3><p>כל קוויטל שנשלח מהאתר מגיע למייל של הגבאות ונשמר כאן. אפשר לשלוח עד 5 קוויטלים בשעה מאותו מכשיר.</p>
+<h3>הגדרות</h3><p>הסיסמה, מפתח הצ'אט והמייל של הגבאות נשמרים בפרויקט של Google Apps Script, תחת "הגדרות הפרויקט" ואז "מאפייני סקריפט": ADMIN_PASSWORD, GROQ_API_KEY ו-GABBAI_EMAIL. כדי לתת למישהו נוסף לנהל, נותנים לו את הכתובת ואת הסיסמה.</p>
+</div></section>
+</main>
+
+<script>
+{
+const API='';
+const $=i=>document.getElementById(i);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PW='',C=null,DAYS=7,HIST=[];
+try{PW=sessionStorage.getItem('apw')||''}catch(_){}
+if(!API)$('noapi').hidden=false;
+const call=async o=>{if(!API)throw new Error('הלוח עדיין לא מחובר לשרת.');const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,pw:PW})});const j=await r.json();if(!j.ok)throw new Error(j.error||'שגיאה');return j};
+const deflt=()=>fetch('content.json').then(r=>r.json());
+const fmt=s=>{if(!s)return'';const d=new Date(s);return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+
+/* ---- כניסה ---- */
+async function enter(){
+  const j=await call({a:'login'});C=j.content||await deflt();
+  $('login').hidden=true;$('tabs').hidden=false;$('out').hidden=false;show('dash');
+}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();PW=$('pw').value;$('lerr').textContent='';
+  try{await enter();try{sessionStorage.setItem('apw',PW)}catch(_){}$('pw').value=''}catch(err){$('lerr').textContent=err.message}});
+$('out').onclick=()=>{try{sessionStorage.removeItem('apw')}catch(_){}location.reload()};
+if(PW&&API)enter().catch(()=>{PW=''});
+
+/* ---- לשוניות ---- */
+function show(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ['dash','edit','chat','kv','help'].forEach(x=>$('t-'+x).hidden=x!==t);
+  if(t==='dash'||t==='kv')loadStats();if(t==='edit')drawEdit();if(t==='chat'&&!$('msgs').children.length)say('a','שלום! מה לשנות היום באתר?');}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+
+/* ---- לוח בקרה ---- */
+let ST=null,timer;
+const list=(rows,empty='אין עדיין נתונים')=>{if(!rows||!rows.length)return`<p class="muted">${empty}</p>`;const m=Math.max(...rows.map(r=>r[1]));return rows.map(([k,n])=>`<div class="li"><i class="f" style="width:${n/m*100}%"></i><span title="${esc(k)}">${esc(k)}</span><b>${n}</b></div>`).join('')};
+async function loadStats(){clearTimeout(timer);
+  try{const j=await call({a:'stats',days:DAYS});ST=j.stats;drawDash();drawKv()}catch(err){$('dash').innerHTML=`<p class="err">${esc(err.message)}</p>`}
+  timer=setTimeout(()=>{if(!$('t-dash').hidden)loadStats()},60000)}
+function drawDash(){const s=ST,rl=DAYS===1?'היום':DAYS+' ימים';$('sheet').href=s.sheet;
+  const mx=Math.max(1,...s.perDay.map(d=>d.visitors));
+  $('dash').innerHTML=`<div class="tiles">
+   <div class="tile live"><b>${s.online}</b><span>באתר עכשיו</span></div>
+   <div class="tile"><b>${s.today.visitors}</b><span>מבקרים היום</span></div>
+   <div class="tile"><b>${s.today.visits}</b><span>כניסות היום</span></div>
+   <div class="tile"><b>${s.range.visitors}</b><span>מבקרים · ${rl}</span></div>
+   <div class="tile"><b>${s.range.visits}</b><span>כניסות · ${rl}</span></div></div>
+  <div class="card"><h2>מבקרים לפי יום</h2><div class="bars">${s.perDay.map(d=>`<div style="height:${d.visitors/mx*100}%" title="${esc(d.day)} · ${d.visitors} מבקרים · ${d.visits} כניסות"><i>${d.visitors||''}</i></div>`).join('')}</div>
+   <div class="axis">${s.perDay.map((d,i)=>`<span>${s.perDay.length<=10||i%5===0?esc(d.day):''}</span>`).join('')}</div></div>
+  <div class="grid2">
+   <div class="card"><h2>מאיפה הגיעו</h2>${list(s.refs)}</div>
+   <div class="card"><h2>מדינה</h2>${list(s.countries)}<p class="muted">לפי אזור הזמן של המכשיר.</p></div>
+   <div class="card"><h2>מכשיר</h2>${list(s.devices)}<h3 style="margin-top:14px;font-size:18px">שפה</h3>${list(s.langs)}</div>
+   <div class="card"><h2>על מה לחצו</h2>${list(s.clicks,'עדיין לא לחצו על גלריות או עדכונים')}</div></div>
+  <div class="card"><h2>מבקרים (${s.visitors.length})</h2><p class="muted">כל מבקר מקבל מספר אנונימי. לוחצים על שורה כדי לראות על מה לחץ.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>מבקר</th><th>פעם ראשונה</th><th>פעם אחרונה</th><th>כניסות</th><th>מכשיר</th><th>מדינה</th></tr></thead><tbody>
+   ${s.visitors.map((v,i)=>`<tr class="v" data-i="${i}"><td data-l="מבקר">מבקר ${esc(v.vid.slice(0,5))}</td><td data-l="פעם ראשונה">${fmt(v.first)}</td><td data-l="פעם אחרונה">${fmt(v.last)}</td><td data-l="כניסות">${v.visits}</td><td data-l="מכשיר">${esc(v.dev)}</td><td data-l="מדינה">${esc(v.country)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">אין עדיין מבקרים</td></tr>'}
+   </tbody></table></div></div>`}
+$('dash').addEventListener('click',e=>{const tr=e.target.closest('tr.v');if(!tr)return;const v=ST.visitors[+tr.dataset.i];
+  $('dlgb').innerHTML=`<h2>מבקר ${esc(v.vid.slice(0,5))}</h2><p class="muted">${v.visits} כניסות · ${esc(v.dev)} · ${esc(v.country)} · ${v.lang==='en'?'אנגלית':'עברית'}</p>${v.seen.length?v.seen.map(x=>`<div class="li"><span>${esc(x)}</span></div>`).join(''):'<p class="muted">לא לחץ על גלריות או עדכונים.</p>'}`;$('dlg').showModal()});
+$('dlgx').onclick=()=>$('dlg').close();
+$('range').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;DAYS=+b.dataset.d;document.querySelectorAll('#range button').forEach(x=>x.classList.toggle('on',x===b));loadStats()};
+$('rf').onclick=loadStats;
+function drawKv(){$('kvs').innerHTML=(ST.kvitels||[]).map(k=>`<div class="k"><small>${fmt(k.t)}${k.phone?' · טלפון: '+esc(k.phone):''}</small>${esc(k.text)}</div>`).join('')||'<p class="muted">עדיין לא התקבלו קוויטלים.</p>'}
+
+/* ---- עריכה ---- */
+const F=(p,lbl,v,ta)=>`<label>${lbl}${ta?`<textarea data-p="${p}">${esc(v)}</textarea>`:`<input data-p="${p}" value="${esc(v)}">`}</label>`;
+const acts=(p)=>`<div class="acts"><button class="btn x" data-mv="${p}|-1" aria-label="למעלה">▲</button><button class="btn x" data-mv="${p}|1" aria-label="למטה">▼</button><button class="btn x" data-rm="${p}">מחיקה</button></div>`;
+function drawEdit(){const c=C,o=document.querySelectorAll('#edf details[open]');const open=[...o].map(d=>d.dataset.k);
+  $('edf').innerHTML=`
+  <details data-k="notice"><summary>הודעה בראש האתר</summary><div class="in"><p class="muted">שורה בולטת למעלה, למשל על אירוע קרוב. ריק = לא מוצג.</p><div class="it"><div class="row">${F('notice.he','עברית',c.notice.he)}${F('notice.en','אנגלית',c.notice.en)}</div></div></div></details>
+  <details data-k="updates"><summary>עדכונים (${c.updates.length})</summary><div class="in">${c.updates.map((u,i)=>`<div class="it">${F(`updates.${i}.url`,'קישור',u.url)}
+   <div class="row">${F(`updates.${i}.he.date`,'תאריך',u.he.date)}${F(`updates.${i}.he.title`,'כותרת',u.he.title)}</div>${F(`updates.${i}.he.text`,'תיאור',u.he.text,1)}
+   <div class="row">${F(`updates.${i}.en.date`,'Date',u.en.date)}${F(`updates.${i}.en.title`,'Title',u.en.title)}</div>${F(`updates.${i}.en.text`,'Text',u.en.text,1)}${acts('updates.'+i)}</div>`).join('')}
+   <button class="btn o" data-add="updates">+ עדכון חדש</button></div></details>
+  <details data-k="galleries"><summary>גלריות לפי חג (${c.galleries.length})</summary><div class="in">${c.galleries.map((g,i)=>`<div class="it"><div class="row">${F(`galleries.${i}.he`,'שם החג',g.he)}${F(`galleries.${i}.en`,'Name',g.en)}</div>
+   <div class="sub">${g.items.map((x,j)=>`<div class="it"><div class="row">${F(`galleries.${i}.items.${j}.url`,'קישור',x.url)}${F(`galleries.${i}.items.${j}.he`,'תיאור',x.he)}${F(`galleries.${i}.items.${j}.en`,'English',x.en)}${F(`galleries.${i}.items.${j}.year_he`,'שנה',x.year_he||'')}${F(`galleries.${i}.items.${j}.year_en`,'Year',x.year_en||'')}</div>${acts(`galleries.${i}.items.${j}`)}</div>`).join('')}
+   <button class="btn o" data-add="galleries.${i}.items">+ גלריה ב${esc(g.he)}</button></div>${acts('galleries.'+i)}</div>`).join('')}<button class="btn o" data-add="galleries">+ חג חדש</button></div></details>
+  <details data-k="books"><summary>ספרים (${c.books.length})</summary><div class="in">${c.books.map((b,i)=>`<div class="it"><div class="row">${F(`books.${i}.he`,'שם הספר',b.he)}${F(`books.${i}.en`,'Name',b.en)}</div>${F(`books.${i}.desc_he`,'תיאור',b.desc_he,1)}${F(`books.${i}.desc_en`,'Description',b.desc_en,1)}${acts('books.'+i)}</div>`).join('')}<button class="btn o" data-add="books">+ ספר</button></div></details>
+  <details data-k="phones"><summary>טלפונים (${c.phones.length})</summary><div class="in">${c.phones.map((p,i)=>`<div class="it"><div class="row">${F(`phones.${i}.he`,'של מי (למשל: גבאי)',p.he)}${F(`phones.${i}.en`,'English (e.g. Gabbai)',p.en)}${F(`phones.${i}.num`,'מספר',p.num)}</div>${acts('phones.'+i)}</div>`).join('')}<button class="btn o" data-add="phones">+ טלפון</button></div></details>`;
+  open.forEach(k=>{const d=document.querySelector(`#edf details[data-k="${k}"]`);if(d)d.open=true})}
+const get=(p)=>p.split('.').reduce((o,k)=>o[k],C);
+const setv=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],C)[l]=v};
+$('edf').addEventListener('input',e=>{const p=e.target.dataset.p;if(p)setv(p,e.target.value)});
+const NEW={updates:()=>({url:'',he:{date:'',title:'',text:''},en:{date:'',title:'',text:''}}),galleries:()=>({he:'',en:'',items:[]}),items:()=>({url:'',he:'',en:''}),books:()=>({he:'',en:'',desc_he:'',desc_en:''}),phones:()=>({he:'',en:'',num:''})};
+$('edf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  if(b.dataset.add){const p=b.dataset.add;get(p).push(NEW[p.split('.').pop()]())}
+  if(b.dataset.rm){if(!confirmRm(b))return;const ks=b.dataset.rm.split('.'),i=+ks.pop();get(ks.join('.')).splice(i,1)}
+  if(b.dataset.mv){const[p,d]=b.dataset.mv.split('|'),ks=p.split('.'),i=+ks.pop(),a=get(ks.join('.')),j=i+ +d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+  drawEdit()});
+function confirmRm(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='בטוח? לחץ שוב';setTimeout(()=>{delete b.dataset.sure;b.textContent='מחיקה'},3000);return false}
+$('sv').onclick=async()=>{const b=$('sv');b.disabled=true;$('sm').textContent='שומר…';$('sm').className='';
+  try{await call({a:'save',content:C});$('sm').textContent='נשמר! האתר מעודכן.';$('sm').className='okt'}catch(err){$('sm').textContent=err.message;$('sm').className='err'}b.disabled=false};
+$('ud').onclick=async()=>{if(!$('ud').dataset.sure){$('ud').dataset.sure=1;$('ud').textContent='בטוח? לחץ שוב';setTimeout(()=>{delete $('ud').dataset.sure;$('ud').textContent='ביטול השמירה האחרונה'},3000);return}
+  try{const j=await call({a:'undo'});C=j.content;drawEdit();$('sm').textContent='חזרנו לגרסה הקודמת.';$('sm').className='okt'}catch(err){$('sm').textContent=err.message;$('sm').className='err'}};
+
+/* ---- צ'אט ---- */
+function flat(o,p='',r={}){if(o&&typeof o==='object'){for(const k in o)flat(o[k],p?p+'.'+k:k,r);if(Array.isArray(o)&&!o.length)r[p]='[]'}else r[p]=String(o??'');return r}
+const NAMES={notice:'הודעה',updates:'עדכון',galleries:'גלריות',books:'ספר',phones:'טלפון',items:'פריט',he:'עברית',en:'אנגלית',url:'קישור',date:'תאריך',title:'כותרת',text:'תיאור',num:'מספר',desc_he:'תיאור',desc_en:'תיאור באנגלית',year_he:'שנה',year_en:'שנה באנגלית'};
+const pname=p=>p.split('.').map(k=>/^\d+$/.test(k)?'#'+(+k+1):(NAMES[k]||k)).join(' › ');
+function diff(a,b){const A=flat(a),B=flat(b),out=[];new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{if(A[k]!==B[k])out.push([k,A[k],B[k]])});return out}
+function say(who,text,extra){const d=document.createElement('div');d.className='m '+who;d.textContent=text;if(extra)d.appendChild(extra);$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const t=$('cm').value.trim();if(!t)return;$('cm').value='';say('u',t);
+  const wait=say('a','חושב…');$('cs').disabled=true;
+  try{const j=await call({a:'chat',msg:t,history:HIST});wait.remove();HIST.push({role:'user',text:t},{role:'assistant',text:j.reply});
+    if(j.content){const ch=diff(C,j.content);const box=document.createElement('div');
+      box.innerHTML=`<div class="ch">${ch.length?ch.slice(0,40).map(([k,o,n])=>`<div><b>${esc(pname(k))}</b><br>${o!==undefined?`<s>${esc(o)}</s><br>`:''}${n!==undefined?`<ins>${esc(n)}</ins>`:'<s>(נמחק)</s>'}</div>`).join(''):'אין שינוי בפועל'}${ch.length>40?`<div>ועוד ${ch.length-40} שינויים…</div>`:''}</div>
+      ${ch.length?'<div class="acts"><button class="btn g" data-ok>אישור ושמירה באתר</button><button class="btn o" data-no>ביטול</button></div>':''}`;
+      const m=say('a',j.reply||'זה השינוי שאני מציע:',box);
+      m.querySelector('[data-ok]')?.addEventListener('click',async ev=>{ev.target.disabled=true;try{await call({a:'save',content:j.content});C=j.content;m.querySelector('.acts').innerHTML='<span class="okt">נשמר באתר ✓</span>'}catch(err){m.querySelector('.acts').innerHTML=`<span class="err">${esc(err.message)}</span>`}});
+      m.querySelector('[data-no]')?.addEventListener('click',()=>{m.querySelector('.acts').innerHTML='<span class="muted">בוטל, לא נשמר כלום.</span>'});
+    }else say('a',j.reply||'');
+  }catch(err){wait.textContent=err.message;wait.classList.add('err')}
+  $('cs').disabled=false});
+$('cm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cf').requestSubmit()}});
+}
+</script>
+</body>
+</html>
