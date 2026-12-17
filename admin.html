@@ -207,7 +207,7 @@ $('rf').onclick=loadStats;
 function drawKv(){$('kvs').innerHTML=(ST.kvitels||[]).map(k=>`<div class="k"><small>${fmt(k.t)}${k.phone?' · טלפון: '+esc(k.phone):''}</small>${esc(k.text)}</div>`).join('')||'<p class="muted">עדיין לא התקבלו קוויטלים.</p>'}
 
 /* ---- עריכה ---- */
-const F=(p,lbl,v,ta)=>`<label>${lbl}${ta?`<textarea data-p="${p}">${esc(v)}</textarea>`:`<input data-p="${p}" value="${esc(v)}">`}</label>`;
+const F=(p,lbl,v,ta)=>`<label>${lbl}${ta?`<textarea data-p="${p}" dir="auto">${esc(v)}</textarea>`:`<input data-p="${p}" dir="auto" value="${esc(v)}">`}</label>`;
 const acts=(p)=>`<div class="acts"><button class="btn x" data-mv="${p}|-1" aria-label="למעלה">▲</button><button class="btn x" data-mv="${p}|1" aria-label="למטה">▼</button><button class="btn x" data-rm="${p}">מחיקה</button></div>`;
 function drawEdit(){const c=C,o=document.querySelectorAll('#edf details[open]');const open=[...o].map(d=>d.dataset.k);
   $('edf').innerHTML=`
